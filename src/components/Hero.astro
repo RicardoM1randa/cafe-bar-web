@@ -1,0 +1,107 @@
+---
+import { SITE_CONFIG } from '../data/site';
+---
+
+<section
+  id="inicio"
+  class="bg-petate-light relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24"
+>
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-6">
+        <div class="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-terracotta uppercase">
+          <span class="h-px w-8 bg-terracotta" aria-hidden="true"></span>
+          <span>Café de especialidad &amp; Café-Bar · El Salvador</span>
+        </div>
+
+        <h1 class="mt-5 font-serif text-4xl leading-[1.08] font-medium text-espresso sm:text-5xl lg:text-[3.5rem]">
+          El ritmo pausado del café, tejido con la calidez de la noche.
+        </h1>
+
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-espresso-muted sm:text-lg">
+          Inspirados en las fibras de <em>tule</em> y el <em>petate</em> salvadoreño —símbolo
+          de encuentro y descanso—, en <strong>{SITE_CONFIG.brandName}</strong> abrimos
+          la mañana con café de altura y espacio tranquilo para crear, y cerramos el día
+          entre coctelería, partidos de NFL/NBA y viernes de <em>Coffee &amp; House</em>.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="#menu"
+            id="hero-cta-menu"
+            class="inline-flex items-center gap-2.5 rounded-full bg-espresso px-7 py-3.5 text-sm font-semibold text-cream transition-all duration-200 hover:bg-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+          >
+            <span>Explorar menú en vivo</span>
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5" />
+            </svg>
+          </a>
+
+          <a
+            href="#cartelera"
+            id="hero-cta-schedule"
+            class="inline-flex items-center gap-2 rounded-full border border-espresso/25 bg-cream-soft/80 px-6 py-3.5 text-sm font-semibold text-espresso transition-colors hover:border-indigo hover:text-indigo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo"
+          >
+            Ver cartelera semanal
+          </a>
+        </div>
+
+        <dl class="mt-10 grid grid-cols-3 gap-4 border-t border-espresso/12 pt-6 sm:gap-6">
+          <div>
+            <dt class="text-[11px] font-semibold tracking-[0.14em] text-terracotta uppercase">
+              Mañana
+            </dt>
+            <dd class="mt-1 text-sm font-medium text-espresso">
+              Café de especialidad &amp; trabajo sereno
+            </dd>
+          </div>
+          <div>
+            <dt class="text-[11px] font-semibold tracking-[0.14em] text-indigo uppercase">
+              Tarde / Noche
+            </dt>
+            <dd class="mt-1 text-sm font-medium text-espresso">
+              Barra calmada &amp; NFL / NBA
+            </dd>
+          </div>
+          <div>
+            <dt class="text-[11px] font-semibold tracking-[0.14em] text-espresso-muted uppercase">
+              Viernes
+            </dt>
+            <dd class="mt-1 text-sm font-medium text-espresso">
+              Sesiones Coffee &amp; House
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="relative mx-auto max-w-xl lg:max-w-none">
+          <div
+            aria-hidden="true"
+            class="absolute -inset-3 rounded-2xl border border-espresso/12 bg-cream-deep/40"
+          ></div>
+
+          <figure class="relative overflow-hidden rounded-xl bg-espresso shadow-[0_24px_50px_-24px_rgba(36,28,24,0.35)]">
+            <img
+              src={SITE_CONFIG.images.hero}
+              alt="Taza artesanal de cerámica terracota con latte sobre un petate tejido de tule en Kafé Tule bajo luz de mañana"
+              width="1200"
+              height="900"
+              loading="eager"
+              fetchpriority="high"
+              class="aspect-[4/3] w-full object-cover"
+            />
+            <figcaption class="flex flex-wrap items-center justify-between gap-2 bg-espresso px-5 py-3.5 text-xs text-cream/90">
+              <span class="font-medium tracking-wide">
+                Grano de altura salvadoreño · Cerámica &amp; tule
+              </span>
+              <span class="text-cream/65">
+                {SITE_CONFIG.location.neighborhood}, San Salvador
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

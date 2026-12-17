@@ -1,0 +1,89 @@
+---
+import { SITE_CONFIG } from '../data/site';
+
+const PILLARS = [
+  {
+    number: '01',
+    accentClass: 'border-terracotta text-terracotta',
+    title: 'Mañanas de especialidad',
+    description:
+      'Lotes salvadoreños de Apaneca y Santa Ana en espresso, V60 y cold brew, junto a mesas cómodas, buena luz y Wi-Fi estable para enfocarte sin prisas.',
+  },
+  {
+    number: '02',
+    accentClass: 'border-indigo text-indigo',
+    title: 'Noches de barra y deporte tranquilo',
+    description:
+      'Un café-bar pensado para conversar. Transmitimos partidos clave de NFL y NBA con audio balanceado, coctelería de café y cervezas artesanales locales.',
+  },
+  {
+    number: '03',
+    accentClass: 'border-espresso text-espresso',
+    title: 'Viernes de Coffee & House',
+    description:
+      'Cuando llega el viernes, la barra se convierte en punto de encuentro con DJs locales tocando soulful y organic house a volumen cálido y disfrutable.',
+  },
+];
+---
+
+<section id="esencia" class="bg-cream-soft py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+      <div class="order-2 lg:order-1 lg:col-span-5">
+        <div class="relative">
+          <img
+            src={SITE_CONFIG.images.craft}
+            alt="Método filtrado de café V60 servido sobre un petate tejido de tule junto a un lienzo teñido en añil salvadoreño y una taza de barro"
+            width="1200"
+            height="900"
+            loading="lazy"
+            class="aspect-[4/3] w-full rounded-xl object-cover shadow-[0_20px_44px_-24px_rgba(36,28,24,0.35)]"
+          />
+          <div class="mt-4 flex items-center justify-between border-t border-espresso/12 pt-3 text-xs text-espresso-muted">
+            <span>Textura de petate &amp; añil salvadoreño</span>
+            <span class="font-medium text-terracotta">Oficio que reúne</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-1 lg:order-2 lg:col-span-7">
+        <p class="text-xs font-semibold tracking-[0.2em] text-terracotta uppercase">
+          Nuestra esencia
+        </p>
+        <h2 class="mt-3 font-serif text-3xl leading-tight font-medium text-espresso sm:text-4xl">
+          Del tule tejido a mano a una mesa donde siempre provoca quedarse.
+        </h2>
+        <p class="mt-5 text-base leading-relaxed text-espresso-muted">
+          En El Salvador, el <strong>tule</strong> se cosecha con paciencia y se entrelaza
+          para dar vida al <strong>petate</strong>: una pieza cotidiana que invita a sentarse,
+          descansar y compartir. <strong>Kafé Tule</strong> toma ese mismo gesto artesanal
+          como brújula.
+        </p>
+        <p class="mt-4 text-base leading-relaxed text-espresso-muted">
+          No buscamos ser una cafetería acelerada ni un bar ruidoso. Diseñamos un espacio
+          honesto en tonos tierra, barro e índigo donde el café de la mañana evoluciona
+          con naturalidad hacia un buen cóctel, un juego en buena compañía o un vinilo
+          de house al caer la tarde.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-16 grid gap-8 border-t border-espresso/12 pt-12 md:grid-cols-3 md:gap-10">
+      {
+        PILLARS.map((pillar) => (
+          <article class="flex flex-col">
+            <div class:list={['inline-flex w-fit items-center border-b-2 pb-1.5 text-xs font-bold tracking-[0.18em]', pillar.accentClass]}>
+              {pillar.number}
+            </div>
+            <h3 class="mt-4 font-serif text-xl font-medium text-espresso">
+              {pillar.title}
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-espresso-muted">
+              {pillar.description}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

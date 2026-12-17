@@ -1,0 +1,48 @@
+---
+interface Props {
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+
+const { tone = 'light', class: className = '' } = Astro.props;
+const strokeColor = tone === 'dark' ? '#EFE8DA' : '#241C18';
+const accentColor = '#B85D3B';
+const patternId = `petate-band-${tone}-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div
+  aria-hidden="true"
+  class:list={['w-full overflow-hidden select-none', className]}
+>
+  <svg
+    class="h-4 w-full"
+    preserveAspectRatio="none"
+    viewBox="0 0 1200 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <pattern
+        id={patternId}
+        width="32"
+        height="16"
+        patternUnits="userSpaceOnUse"
+      >
+        <path
+          d="M0 8L8 1L16 8L8 15L0 8ZM16 8L24 1L32 8L24 15L16 8Z"
+          stroke={strokeColor}
+          stroke-opacity="0.22"
+          stroke-width="1"
+        />
+        <path
+          d="M8 8H24"
+          stroke={accentColor}
+          stroke-opacity="0.45"
+          stroke-width="1"
+        />
+        <circle cx="16" cy="8" r="1.4" fill={accentColor} fill-opacity="0.65" />
+      </pattern>
+    </defs>
+    <rect width="1200" height="16" fill={`url(#${patternId})`} />
+  </svg>
+</div>

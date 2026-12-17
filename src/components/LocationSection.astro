@@ -1,0 +1,120 @@
+---
+import { SITE_CONFIG } from '../data/site';
+---
+
+<section id="ubicacion" class="bg-cream py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold tracking-[0.2em] text-indigo uppercase">
+        Horarios y ubicación
+      </p>
+      <h2 class="mt-3 font-serif text-3xl leading-tight font-medium text-espresso sm:text-4xl">
+        Pasa por tu café de la mañana o quédate hasta el último set.
+      </h2>
+    </div>
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Opening Hours -->
+      <div class="rounded-2xl border border-espresso/12 bg-cream-soft p-7 sm:p-9 lg:col-span-7">
+        <div class="flex items-center justify-between border-b border-espresso/12 pb-4">
+          <h3 class="font-serif text-2xl font-medium text-espresso">
+            Horarios de apertura
+          </h3>
+          <span class="text-xs font-semibold tracking-[0.14em] text-terracotta uppercase">
+            Hora local (SV)
+          </span>
+        </div>
+
+        <dl class="divide-y divide-espresso/10">
+          {
+            SITE_CONFIG.hours.map((entry) => (
+              <div class="py-4 sm:flex sm:items-baseline sm:justify-between sm:gap-6">
+                <div>
+                  <dt class="text-sm font-semibold text-espresso">
+                    {entry.days}
+                  </dt>
+                  <p class="mt-0.5 text-xs text-espresso-muted">
+                    {entry.note}
+                  </p>
+                </div>
+                <dd class="mt-1.5 shrink-0 font-serif text-base font-medium text-espresso sm:mt-0 sm:text-right">
+                  {entry.hours}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <!-- Address & Quick Directions -->
+      <div class="flex flex-col justify-between rounded-2xl border border-indigo/20 bg-indigo p-7 text-cream sm:p-9 lg:col-span-5">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.18em] text-[#C7DDF6] uppercase">
+            Dónde encontrarnos
+          </p>
+          <h3 class="mt-3 font-serif text-2xl font-medium text-cream">
+            {SITE_CONFIG.location.neighborhood}
+          </h3>
+          <address class="mt-2 not-italic text-sm leading-relaxed text-cream/85">
+            {SITE_CONFIG.location.addressLine}
+            <br />
+            {SITE_CONFIG.location.cityCountry}
+          </address>
+
+          <ul class="mt-6 space-y-3 border-t border-cream/15 pt-5 text-sm text-cream/80">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E49A7C]" aria-hidden="true"></span>
+              <span>{SITE_CONFIG.location.wifiNote}</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E49A7C]" aria-hidden="true"></span>
+              <span>{SITE_CONFIG.location.parkingNote}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mt-8 space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <a
+              href={SITE_CONFIG.location.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              id="location-google-maps-link"
+              class="inline-flex items-center justify-center rounded-full bg-cream px-4 py-2.5 text-xs font-semibold tracking-wide text-espresso uppercase transition-colors hover:bg-cream-deep"
+            >
+              Google Maps
+            </a>
+            <a
+              href={SITE_CONFIG.location.wazeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              id="location-waze-link"
+              class="inline-flex items-center justify-center rounded-full border border-cream/35 px-4 py-2.5 text-xs font-semibold tracking-wide text-cream uppercase transition-colors hover:bg-cream/10"
+            >
+              Abrir en Waze
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-cream/15 pt-4 text-xs text-cream/75">
+            <a
+              href={SITE_CONFIG.contact.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="transition-colors hover:text-cream"
+            >
+              Instagram · {SITE_CONFIG.contact.instagramHandle}
+            </a>
+            <a
+              href={SITE_CONFIG.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="transition-colors hover:text-cream"
+            >
+              WhatsApp · {SITE_CONFIG.contact.whatsappDisplay}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

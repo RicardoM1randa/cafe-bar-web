@@ -1,0 +1,355 @@
+---
+import { SITE_CONFIG } from '../data/site';
+
+const rawWeb3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? '';
+const isWeb3FormsConfigured =
+  rawWeb3FormsKey.length > 0 && rawWeb3FormsKey !== 'your-web3forms-access-key';
+---
+
+<section id="contacto" class="bg-petate-light bg-cream-soft py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-14">
+      <div class="lg:col-span-5">
+        <p class="text-xs font-semibold tracking-[0.2em] text-terracotta uppercase">
+          Contacto &amp; Cabina abierta
+        </p>
+        <h2 class="mt-3 font-serif text-3xl leading-tight font-medium text-espresso sm:text-4xl">
+          Escríbenos o postúlate para nuestros viernes de Coffee &amp; House.
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-espresso-muted">
+          ¿Quieres apartar mesa para un grupo, consultar sobre un evento privado o compartir
+          tu música en nuestras sesiones de viernes? Déjanos un mensaje y te respondemos pronto.
+        </p>
+
+        <div class="mt-8 space-y-4 border-t border-espresso/12 pt-6 text-sm">
+          <div>
+            <p class="text-xs font-semibold tracking-[0.14em] text-espresso-muted uppercase">
+              Correo directo
+            </p>
+            <a
+              href={`mailto:${SITE_CONFIG.contact.email}`}
+              class="mt-1 inline-block font-medium text-espresso underline decoration-terracotta/50 underline-offset-4 transition-colors hover:text-terracotta"
+            >
+              {SITE_CONFIG.contact.email}
+            </a>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold tracking-[0.14em] text-espresso-muted uppercase">
+              WhatsApp de barra
+            </p>
+            <a
+              href={SITE_CONFIG.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-1 inline-block font-medium text-espresso underline decoration-indigo/50 underline-offset-4 transition-colors hover:text-indigo"
+            >
+              {SITE_CONFIG.contact.whatsappDisplay}
+            </a>
+          </div>
+
+          <div class="rounded-xl border border-espresso/12 bg-cream/80 p-4">
+            <p class="text-xs font-semibold tracking-[0.12em] text-terracotta uppercase">
+              Para DJs locales
+            </p>
+            <p class="mt-1.5 text-xs leading-relaxed text-espresso-muted">
+              Buscamos sets cálidos de <em>soulful</em>, <em>deep</em> y <em>organic house</em>{' '}
+              (vinilo o digital) pensados para acompañar café, barra y conversación. Selecciona
+              <strong> «Soy DJ — Coffee &amp; House»</strong> en el formulario para compartir tu enlace.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <form
+          id="kafe-tule-contact-form"
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          data-configured={isWeb3FormsConfigured ? 'true' : 'false'}
+          class="rounded-2xl border border-espresso/12 bg-cream p-7 shadow-[0_18px_40px_-28px_rgba(36,28,24,0.3)] sm:p-9"
+        >
+          <input
+            type="hidden"
+            name="access_key"
+            value={isWeb3FormsConfigured ? rawWeb3FormsKey : ''}
+          />
+          <input
+            type="hidden"
+            name="subject"
+            id="contact-hidden-subject"
+            value="Nuevo mensaje desde Kafé Tule"
+          />
+          <input type="hidden" name="from_name" value="Kafé Tule Web" />
+          <!-- Anti-spam honeypot supported natively by Web3Forms -->
+          <input
+            type="checkbox"
+            name="botcheck"
+            class="hidden"
+            tabindex="-1"
+            autocomplete="off"
+          />
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="contact-name" class="block text-xs font-semibold tracking-[0.12em] text-espresso uppercase">
+                Nombre *
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Tu nombre o nombre artístico"
+                class="mt-2 w-full rounded-lg border border-espresso/20 bg-cream-soft px-4 py-3 text-sm text-espresso placeholder:text-espresso-muted/60 transition-colors focus:border-terracotta focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="contact-email" class="block text-xs font-semibold tracking-[0.12em] text-espresso uppercase">
+                Correo electrónico *
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="tu@correo.com"
+                class="mt-2 w-full rounded-lg border border-espresso/20 bg-cream-soft px-4 py-3 text-sm text-espresso placeholder:text-espresso-muted/60 transition-colors focus:border-terracotta focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <label for="contact-topic" class="block text-xs font-semibold tracking-[0.12em] text-espresso uppercase">
+              Motivo de contacto *
+            </label>
+            <select
+              id="contact-topic"
+              name="topic"
+              required
+              class="mt-2 w-full rounded-lg border border-espresso/20 bg-cream-soft px-4 py-3 text-sm text-espresso transition-colors focus:border-terracotta focus:outline-none"
+            >
+              <option value="general">Consulta general</option>
+              <option value="events">Eventos privados / Reservas de grupo</option>
+              <option value="dj">Soy DJ — Postulación Coffee &amp; House</option>
+            </select>
+          </div>
+
+          <!-- Conditional DJ application fields revealed with vanilla JS -->
+          <div
+            id="dj-fields-wrapper"
+            class="mt-5 hidden rounded-xl border border-terracotta/30 bg-cream-soft p-5"
+          >
+            <p class="text-xs font-semibold tracking-[0.14em] text-terracotta uppercase">
+              Detalles de tu propuesta musical
+            </p>
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+              <div class="sm:col-span-2">
+                <label for="contact-dj-link" class="block text-xs font-semibold tracking-[0.1em] text-espresso uppercase">
+                  Enlace a tu set o perfil (SoundCloud, Mixcloud, YouTube o Instagram) *
+                </label>
+                <input
+                  id="contact-dj-link"
+                  name="dj_portfolio_url"
+                  type="url"
+                  placeholder="https://soundcloud.com/tu-proyecto"
+                  class="mt-2 w-full rounded-lg border border-espresso/20 bg-cream px-4 py-2.5 text-sm text-espresso placeholder:text-espresso-muted/60 transition-colors focus:border-terracotta focus:outline-none"
+                />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="contact-dj-style" class="block text-xs font-semibold tracking-[0.1em] text-espresso uppercase">
+                  Estilo y formato (opcional)
+                </label>
+                <input
+                  id="contact-dj-style"
+                  name="dj_style"
+                  type="text"
+                  placeholder="Ej. Organic / soulful house · vinilo o controladora"
+                  class="mt-2 w-full rounded-lg border border-espresso/20 bg-cream px-4 py-2.5 text-sm text-espresso placeholder:text-espresso-muted/60 transition-colors focus:border-terracotta focus:outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <label for="contact-message" class="block text-xs font-semibold tracking-[0.12em] text-espresso uppercase">
+              Mensaje *
+            </label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="4"
+              required
+              placeholder="Cuéntanos cómo podemos ayudarte o qué fechas te interesan..."
+              class="mt-2 w-full rounded-lg border border-espresso/20 bg-cream-soft px-4 py-3 text-sm text-espresso placeholder:text-espresso-muted/60 transition-colors focus:border-terracotta focus:outline-none"
+            ></textarea>
+          </div>
+
+          <div
+            id="contact-form-status"
+            role="status"
+            aria-live="polite"
+            class="mt-4 hidden rounded-lg px-4 py-3 text-sm font-medium"
+          ></div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+            <p class="text-xs text-espresso-muted">
+              Respondemos normalmente en menos de 24 horas.
+            </p>
+            <button
+              id="contact-submit-button"
+              type="submit"
+              class="inline-flex cursor-pointer items-center justify-center rounded-full bg-espresso px-7 py-3 text-sm font-semibold text-cream transition-colors hover:bg-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              Enviar mensaje
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('kafe-tule-contact-form') as HTMLFormElement | null;
+  const topicSelect = document.getElementById('contact-topic') as HTMLSelectElement | null;
+  const djWrapper = document.getElementById('dj-fields-wrapper');
+  const djLinkInput = document.getElementById('contact-dj-link') as HTMLInputElement | null;
+  const hiddenSubject = document.getElementById('contact-hidden-subject') as HTMLInputElement | null;
+  const submitButton = document.getElementById('contact-submit-button') as HTMLButtonElement | null;
+  const statusBanner = document.getElementById('contact-form-status');
+
+  const SUBJECT_BY_TOPIC: Record<string, string> = {
+    general: 'Kafé Tule — Consulta general',
+    events: 'Kafé Tule — Evento privado o reserva',
+    dj: 'Kafé Tule — Postulación DJ (Coffee & House)',
+  };
+
+  function syncTopicFields() {
+    if (!topicSelect || !djWrapper || !djLinkInput || !hiddenSubject) return;
+    const isDj = topicSelect.value === 'dj';
+    djWrapper.classList.toggle('hidden', !isDj);
+    djLinkInput.required = isDj;
+    if (!isDj) {
+      djLinkInput.value = '';
+    }
+    hiddenSubject.value = SUBJECT_BY_TOPIC[topicSelect.value] ?? 'Nuevo mensaje desde Kafé Tule';
+  }
+
+  function showStatus(tone: 'success' | 'error' | 'info', message: string) {
+    if (!statusBanner) return;
+    statusBanner.classList.remove(
+      'hidden',
+      'bg-indigo/10',
+      'text-indigo',
+      'border',
+      'border-indigo/25',
+      'bg-terracotta/12',
+      'text-terracotta-dark',
+      'border-terracotta/30',
+      'bg-emerald-900/10',
+      'text-emerald-900',
+      'border-emerald-900/20',
+    );
+
+    if (tone === 'success') {
+      statusBanner.classList.add('bg-emerald-900/10', 'text-emerald-900', 'border', 'border-emerald-900/20');
+    } else if (tone === 'error') {
+      statusBanner.classList.add('bg-terracotta/12', 'text-terracotta-dark', 'border', 'border-terracotta/30');
+    } else {
+      statusBanner.classList.add('bg-indigo/10', 'text-indigo', 'border', 'border-indigo/25');
+    }
+
+    statusBanner.textContent = message;
+  }
+
+  function preselectDjFromUrl() {
+    if (!topicSelect) return;
+    if (window.location.hash.includes('topic=dj') || window.location.search.includes('topic=dj')) {
+      topicSelect.value = 'dj';
+      syncTopicFields();
+    }
+  }
+
+  if (topicSelect) {
+    topicSelect.addEventListener('change', syncTopicFields);
+    preselectDjFromUrl();
+    syncTopicFields();
+  }
+
+  // Smoothly pre-select DJ application when clicking "Postúlate aquí" in the schedule section
+  document.querySelectorAll('[data-select-dj-topic]').forEach((trigger) => {
+    trigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (topicSelect) {
+        topicSelect.value = 'dj';
+        syncTopicFields();
+      }
+      const contactSection = document.getElementById('contacto');
+      contactSection?.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        document.getElementById('contact-name')?.focus();
+      }, 450);
+    });
+  });
+
+  if (form && submitButton) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const isConfigured = form.dataset.configured === 'true';
+
+      if (!isConfigured) {
+        showStatus(
+          'info',
+          'Modo demostración activo: tu formulario se validó correctamente. Agrega PUBLIC_WEB3FORMS_ACCESS_KEY en tu archivo .env para recibir correos reales.',
+        );
+        form.reset();
+        syncTopicFields();
+        return;
+      }
+
+      const originalLabel = submitButton.textContent ?? 'Enviar mensaje';
+      submitButton.disabled = true;
+      submitButton.textContent = 'Enviando...';
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            Accept: 'application/json',
+          },
+        });
+
+        const payload = await response.json();
+
+        if (response.ok && payload.success) {
+          showStatus(
+            'success',
+            '¡Gracias por escribirnos! Recibimos tu mensaje y te responderemos muy pronto.',
+          );
+          form.reset();
+          syncTopicFields();
+        } else {
+          showStatus(
+            'error',
+            'No pudimos enviar tu mensaje en este momento. Intenta de nuevo o escríbenos por WhatsApp.',
+          );
+        }
+      } catch {
+        showStatus(
+          'error',
+          'Error de conexión al enviar el formulario. Verifica tu red o contáctanos por WhatsApp.',
+        );
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = originalLabel;
+      }
+    });
+  }
+</script>

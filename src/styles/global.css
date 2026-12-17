@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  /* Kafé Tule Brand Palette */
+  --color-cream: #EFE8DA;
+  --color-cream-soft: #F6F1E6;
+  --color-cream-deep: #E2D7C1;
+  --color-espresso: #241C18;
+  --color-espresso-soft: #362A24;
+  --color-espresso-muted: #5E4F46;
+  --color-terracotta: #B85D3B;
+  --color-terracotta-dark: #96482B;
+  --color-indigo: #1D3B5E;
+  --color-indigo-soft: #2B507B;
+
+  /* Editorial Typography */
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-espresso);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-terracotta);
+    color: var(--color-cream-soft);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Subtle geometric petate weave background texture for warm cream sections */
+.bg-petate-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23241C18' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M24 0L48 24L24 48L0 24Z'/%3E%3Cpath d='M24 10L38 24L24 38L10 24Z'/%3E%3Cpath d='M0 0L12 12M48 0L36 12M0 48L12 36M48 48L36 36'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 48px 48px;
+}
+
+/* Subtle geometric petate weave background texture for deep espresso night sections */
+.bg-petate-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23EFE8DA' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M24 0L48 24L24 48L0 24Z'/%3E%3Cpath d='M24 10L38 24L24 38L10 24Z'/%3E%3Cpath d='M0 0L12 12M48 0L36 12M0 48L12 36M48 48L36 36'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 48px 48px;
+}
+
+/* Offset anchor scroll positions for sticky header clearance */
+section[id] {
+  scroll-margin-top: 5.25rem;
+}

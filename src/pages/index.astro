@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import PetateDivider from '../components/PetateDivider.astro';
+import EssenceSection from '../components/EssenceSection.astro';
+import LiveMenu from '../components/menu/LiveMenu';
+import ScheduleSection from '../components/ScheduleSection.astro';
+import LocationSection from '../components/LocationSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+  <Header />
+
+  <main id="contenido-principal">
+    <Hero />
+    <PetateDivider tone="light" />
+    <EssenceSection />
+    <PetateDivider tone="light" />
+
+    <!-- Real-Time Menu Section hosting the sole React interactive island -->
+    <section id="menu" class="bg-cream py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold tracking-[0.2em] text-terracotta uppercase">
+              La carta de hoy
+            </p>
+            <h2 class="mt-3 font-serif text-3xl leading-tight font-medium text-espresso sm:text-4xl">
+              Menú actualizado al momento desde nuestra barra.
+            </h2>
+          </div>
+          <p class="max-w-sm text-sm leading-relaxed text-espresso-muted">
+            Disponibilidad y precios en vivo para que sepas exactamente qué estamos
+            sirviendo hoy, desde el primer espresso hasta la última copa.
+          </p>
+        </div>
+
+        <LiveMenu client:load />
+      </div>
+    </section>
+
+    <PetateDivider tone="dark" class="bg-espresso" />
+    <ScheduleSection />
+    <PetateDivider tone="light" />
+    <LocationSection />
+    <PetateDivider tone="light" />
+    <ContactSection />
+  </main>
+
+  <Footer />
+</Layout>

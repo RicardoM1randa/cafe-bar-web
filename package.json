@@ -1,0 +1,35 @@
+{
+  "name": "kafe-tule-web",
+  "version": "0.1.0",
+  "description": "Kafé Tule — Modern specialty café-bar website in El Salvador built with Astro, Tailwind CSS, React, and Supabase Realtime.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RicardoM1randa/cafe-bar-web.git"
+  },
+  "keywords": ["astro", "tailwind", "react", "supabase", "cafe-bar"],
+  "bugs": {
+    "url": "https://github.com/RicardoM1randa/cafe-bar-web/issues"
+  },
+  "homepage": "https://github.com/RicardoM1randa/cafe-bar-web#readme",
+  "dependencies": {
+    "@astrojs/react": "^7.1.10",
+    "@supabase/supabase-js": "^2.120.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}
